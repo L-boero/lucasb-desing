@@ -2883,9 +2883,3 @@ body:has(.case-hero) .case-cta h2 {
 
 
 
-
-/* ES ACA */
-.remanso-mobile-only desktop-only{
-  display: none !important;
-}
-
