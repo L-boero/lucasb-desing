@@ -2227,3 +2227,665 @@ ul li::before {
   }
 
 }
+
+
+/* ========================================
+   EL REMANSO — CASE STUDY
+   ======================================== */
+
+/* Variables */
+
+:root {
+  --remanso-bg: #f8f7f4;
+  --remanso-text: #292925;
+  --remanso-muted: #77766f;
+  --remanso-accent: #85815b;
+  --remanso-line: #e4e1da;
+  --remanso-white: #ffffff;
+  --remanso-hero-accent: #ded6a5;
+
+  --remanso-container: 1320px;
+  --remanso-gutter: clamp(24px, 6vw, 88px);
+}
+
+/* Base */
+
+body:has(.case-hero) {
+  margin: 0;
+  background: var(--remanso-bg);
+  color: var(--remanso-text);
+  font-family: "Inter", sans-serif;
+}
+
+body:has(.case-hero) *,
+body:has(.case-hero) *::before,
+body:has(.case-hero) *::after {
+  box-sizing: border-box;
+}
+
+body:has(.case-hero) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body:has(.case-hero) img {
+  display: block;
+  max-width: 100%;
+}
+
+body:has(.case-hero) h1,
+body:has(.case-hero) h2,
+body:has(.case-hero) h3,
+body:has(.case-hero) p {
+  overflow-wrap: break-word;
+}
+
+body:has(.case-hero) p {
+  line-height: 1.75;
+}
+
+/* ========================================
+   HERO INMERSIVO
+   ======================================== */
+
+.case-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 720px;
+  min-height: max(720px, 100svh);
+  overflow: hidden;
+  background: #454638;
+  color: var(--remanso-white);
+}
+
+/* Imagen de fondo */
+
+.case-hero__background {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-image: url("../assets/pages/proyectos/img-proyecto/hero-inmersivo.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Capa de contraste para el texto */
+
+.case-hero__overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 26, 20, 0.72) 0%,
+    rgba(22, 26, 20, 0.48) 48%,
+    rgba(22, 26, 20, 0.2) 100%
+  );
+}
+
+/* ========================================
+   NAVEGACIÓN
+   ======================================== */
+
+body:has(.case-hero) .case-hero__header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 80px;
+  padding: 0 var(--remanso-gutter);
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+body:has(.case-hero) .case-hero__header .logo {
+  flex-shrink: 0;
+  color: var(--remanso-white);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+body:has(.case-hero) .case-hero__header .nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 42px);
+}
+
+body:has(.case-hero) .case-hero__header .nav a {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 13px;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+body:has(.case-hero) .case-hero__header .nav a:hover,
+body:has(.case-hero) .case-hero__header .nav a[aria-current="page"] {
+  color: var(--remanso-white);
+  opacity: 1;
+}
+
+/* ========================================
+   CONTENIDO DEL HERO
+   ======================================== */
+
+.case-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+  width: 100%;
+  max-width: 1440px;
+  flex: 1;
+  margin: 0 auto;
+  padding: 72px var(--remanso-gutter);
+}
+
+.case-hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+}
+
+/* Etiqueta superior */
+
+body:has(.case-hero) .case-hero .eyebrow {
+  margin: 0 0 22px;
+  color: var(--remanso-hero-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* Títulos */
+
+body:has(.case-hero) h1,
+body:has(.case-hero) h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+body:has(.case-hero) .case-hero h1 {
+  max-width: 520px;
+  margin: 0;
+  color: var(--remanso-white);
+  font-size: clamp(50px, 5.4vw, 76px);
+  line-height: 0.98;
+}
+
+/* Descripción */
+
+.case-hero__description {
+  max-width: 420px;
+  margin: 24px 0 18px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* Servicios */
+
+.case-hero__services {
+  margin: 0 0 30px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.case-hero__services span {
+  margin: 0 9px;
+  color: var(--remanso-hero-accent);
+}
+
+/* Botones */
+
+body:has(.case-hero) .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+body:has(.case-hero) .case-hero .button--primary {
+  background: var(--remanso-hero-accent);
+  border-color: var(--remanso-hero-accent);
+  color: var(--remanso-text);
+}
+
+body:has(.case-hero) .case-hero .button--primary:hover {
+  background: var(--remanso-white);
+  border-color: var(--remanso-white);
+  color: var(--remanso-text);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   MOCKUP MÓVIL
+   ======================================== */
+
+.case-hero__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 360px;
+  background: transparent;
+}
+
+.case-hero__mockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 340px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: transparent;
+  border-radius: 24px;
+  transition:
+    transform 350ms ease,
+    filter 350ms ease;
+}
+
+.case-hero__mockup img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 350ms ease;
+}
+
+/* Efecto hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .case-hero__mockup:hover {
+    transform: translateY(-8px);
+    filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.24));
+  }
+
+  .case-hero__mockup:hover img {
+    transform: scale(1.025);
+  }
+}
+
+/* ========================================
+   NAVEGACIÓN DEL CASO
+   ======================================== */
+
+.case-nav {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px clamp(20px, 4vw, 64px);
+  padding: 24px var(--remanso-gutter);
+  background: rgba(248, 247, 244, 0.96);
+  border-top: 1px solid var(--remanso-line);
+  border-bottom: 1px solid var(--remanso-line);
+  backdrop-filter: blur(12px);
+}
+
+.case-nav a {
+  color: var(--remanso-muted);
+  font-size: 12px;
+  transition: color 180ms ease;
+}
+
+.case-nav a:hover {
+  color: var(--remanso-text);
+}
+
+/* ========================================
+   SECCIONES — MÁS VISUALES Y DINÁMICAS
+   ======================================== */
+
+.case-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(36px, 7vw, 100px);
+  max-width: var(--remanso-container);
+  margin: 0 auto;
+  padding: clamp(76px, 9vw, 120px) var(--remanso-gutter);
+  scroll-margin-top: 90px;
+}
+
+.case-section__heading {
+  align-self: start;
+}
+
+.case-section__heading .eyebrow {
+  margin-bottom: 18px;
+  color: var(--remanso-accent);
+}
+
+body:has(.case-hero) .case-section h2 {
+  max-width: 580px;
+  margin: 0;
+  color: var(--remanso-text);
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+
+.case-section__content {
+  min-width: 0;
+  color: var(--remanso-muted);
+  font-size: 15px;
+}
+
+.case-section__content > p:first-child {
+  margin-top: 0;
+}
+
+.case-section__content > p {
+  max-width: 600px;
+  line-height: 1.85;
+}
+
+/* Imágenes de proyecto */
+
+.case-section__content img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 28px;
+  object-fit: cover;
+}
+
+/* ========================================
+   PROCESO — TARJETAS
+   ======================================== */
+
+#proceso .case-section__content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.process-item {
+  position: relative;
+  padding: 24px 26px;
+  margin: 0;
+  background: #efede7;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition:
+    transform 220ms ease,
+    background 220ms ease,
+    border-color 220ms ease;
+}
+
+.process-item::before {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--remanso-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.process-item:nth-child(1)::before {
+  content: "01 / ESTRUCTURA";
+}
+
+.process-item:nth-child(2)::before {
+  content: "02 / EXPERIENCIA";
+}
+
+.process-item:nth-child(3)::before {
+  content: "03 / DESARROLLO";
+}
+
+body:has(.case-hero) .process-item h3 {
+  margin: 0 0 8px;
+  color: var(--remanso-text);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.process-item p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--remanso-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .process-item:hover {
+    transform: translateY(-3px);
+    background: #e9e6dc;
+    border-color: var(--remanso-line);
+  }
+}
+
+/* ========================================
+   EXPERIENCIA MÓVIL
+   ======================================== */
+
+.case-section--mobile {
+  max-width: none;
+  padding-right: max(
+    var(--remanso-gutter),
+    calc((100vw - var(--remanso-container)) / 2)
+  );
+  padding-left: max(
+    var(--remanso-gutter),
+    calc((100vw - var(--remanso-container)) / 2)
+  );
+  background: #efede7;
+}
+
+.case-section--mobile .case-section__content img {
+  border-radius: 4px;
+}
+
+/* ========================================
+   CTA FINAL
+   ======================================== */
+
+
+.case-cta .button {
+  margin-top: 8px;
+  min-height: 50px;
+  padding: 0 28px;
+}
+
+.case-cta .button--primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  background: var(--remanso-text);
+  color: var(--remanso-white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-cta .button--primary:hover {
+    background: var(--remanso-accent);
+    transform: translateY(-2px);
+  }
+}
+
+
+/* Navegación final */
+
+.case-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px var(--remanso-gutter);
+  border-top: 1px solid var(--remanso-line);
+}
+
+.case-footer-nav a {
+  font-size: 12px;
+}
+
+body:has(.case-hero) .footer {
+  padding: 24px var(--remanso-gutter);
+  color: var(--remanso-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ========================================
+   TABLET Y MÓVIL
+   ======================================== */
+
+@media (max-width: 900px) {
+  .case-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+
+  body:has(.case-hero) .case-section h2 {
+    max-width: 650px;
+  }
+}
+
+@media (max-width: 600px) {
+  .case-section {
+    gap: 20px;
+    padding: 62px 24px;
+  }
+
+  body:has(.case-hero) .case-section h2 {
+    font-size: clamp(34px, 9vw, 44px);
+  }
+
+  #proceso .case-section__content {
+    gap: 10px;
+  }
+
+  .process-item {
+    padding: 20px;
+  }
+
+  .case-section--mobile {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .case-cta {
+    padding: 76px 24px;
+  }
+
+  .case-footer-nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .process-item {
+    transition: none;
+  }
+}
+
+/* ========================================
+   CIERRE DE LA SOLUCIÓN
+   ======================================== */
+
+.case-section--solution {
+  padding-bottom: clamp(80px, 10vw, 130px);
+  border-bottom: 1px solid var(--remanso-line);
+}
+
+/* ========================================
+   EXPLORAR EL PROYECTO
+   ======================================== */
+
+.case-cta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 400px;
+  padding: clamp(80px, 10vw, 130px) var(--remanso-gutter);
+  background: #efede7;
+  text-align: center;
+  scroll-margin-top: 90px;
+}
+
+.case-cta .eyebrow {
+  margin: 0 0 22px;
+}
+
+body:has(.case-hero) .case-cta h2 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--remanso-text);
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1.08;
+}
+
+.case-cta > p:not(.eyebrow) {
+  max-width: 440px;
+  margin: 20px 0 30px;
+  color: var(--remanso-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Botón */
+
+.case-cta .button {
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-cta .button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .case-cta .button {
+    transition: none;
+  }
+}
+
+
+
+
+
+/* ES ACA */
+.remanso-mobile-only desktop-only{
+  display: none !important;
+}
+
